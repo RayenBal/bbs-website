@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Why choose Best Bridge Services — dual expertise, engineering precision, practical results, and long-term partnership."/>
+  <title>Why BBS — Best Bridge Services</title>
+  <link rel="icon" type="image/svg+xml" href="brand/favicon.svg"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/main.css"/>
+  <style>
+    .reason-section { padding: clamp(3rem, 6vw, 5rem) 0; }
+    .reason-section:nth-child(even) { background: var(--color-gray-50); }
+
+    .big-number { font-family: var(--font-heading); font-size: clamp(5rem, 12vw, 9rem); font-weight: 800; color: var(--color-gray-200); line-height: 1; margin-bottom: 1rem; }
+    .reason-content h2 { font-family: var(--font-heading); font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800; color: var(--color-primary); margin-bottom: 1rem; }
+
+    .comparison-table { width: 100%; border-collapse: collapse; margin-top: 2.5rem; font-size: 0.9rem; }
+    .comparison-table th { padding: 0.75rem 1.25rem; font-family: var(--font-heading); font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.07em; }
+    .comparison-table th:first-child { text-align: left; color: var(--color-slate); background: var(--color-gray-100); border-radius: var(--radius-md) 0 0 0; }
+    .comparison-table th:nth-child(2) { background: var(--color-gray-100); color: var(--color-slate); }
+    .comparison-table th:last-child { background: var(--color-primary); color: white; border-radius: 0 var(--radius-md) 0 0; }
+    .comparison-table td { padding: 0.85rem 1.25rem; border-bottom: 1px solid var(--color-gray-200); }
+    .comparison-table td:first-child { font-weight: 500; color: var(--color-gray-800); }
+    .comparison-table td:nth-child(2) { text-align: center; color: var(--color-gray-400); }
+    .comparison-table td:last-child { text-align: center; font-weight: 600; color: var(--color-primary); background: rgba(27,58,92,0.03); }
+    .check { color: #1A7A3A; font-size: 1.1rem; }
+    .cross { color: var(--color-gray-400); }
+    .comparison-table tbody tr:last-child td:first-child { border-radius: 0 0 0 var(--radius-md); }
+    .comparison-table tbody tr:last-child td:last-child { border-radius: 0 0 var(--radius-md) 0; }
+
+    .testimonial { background: var(--color-primary); border-radius: var(--radius-xl); padding: 2.5rem; color: white; position: relative; }
+    .testimonial::before { content: '"'; font-family: Georgia, serif; font-size: 6rem; line-height: 0.8; color: rgba(255,255,255,0.1); position: absolute; top: 1.5rem; left: 1.75rem; }
+    .testimonial p { font-size: 1.05rem; line-height: 1.75; color: rgba(255,255,255,0.85); position: relative; z-index: 1; margin-bottom: 1.25rem; }
+    .testimonial-author { font-size: 0.875rem; color: rgba(255,255,255,0.55); position: relative; z-index: 1; }
+    .testimonial-author strong { color: rgba(255,255,255,0.85); display: block; font-weight: 600; margin-bottom: 2px; }
+
+    .quote-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    @media (max-width: 700px) { .quote-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<nav id="site-nav" class="site-nav is-light" data-nav-light="true" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo" aria-label="BBS home">
+      <img src="brand/logo-primary.svg" alt="BBS Logo" width="220" height="44"/>
+    </a>
+    <div id="nav-menu" class="nav-menu" role="menubar">
+      <div class="nav-dropdown">
+        <a href="index.html#services" class="nav-link" role="menuitem" data-i18n="nav.services">Services</a>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-label">Our Expertise</div>
+          <a href="services-industrial.html" class="nav-dropdown-link" data-i18n="nav.industrial">Industrial Maintenance</a>
+          <a href="services-it.html" class="nav-dropdown-link" data-i18n="nav.it">IT &amp; Software</a>
+        </div>
+      </div>
+      <a href="about.html" class="nav-link" role="menuitem" data-i18n="nav.about">About</a>
+      <a href="why-bbs.html" class="nav-link is-active" data-nav-href="why-bbs.html" role="menuitem" data-i18n="nav.why">Why BBS</a>
+      <a href="contact.html" class="nav-link" role="menuitem" data-i18n="nav.contact">Contact</a>
+      <div class="nav-lang">
+        <button data-lang-btn="en" class="active">EN</button>
+        <span>|</span>
+        <button data-lang-btn="it">IT</button>
+      </div>
+      <a href="contact.html" class="nav-cta" data-i18n="nav.contact_cta">Get in Touch</a>
+    </div>
+    <button id="nav-toggle" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Page Hero -->
+<div class="page-hero">
+  <div class="page-hero-content">
+    <div class="page-hero-eyebrow">Our Advantage</div>
+    <h1>Why Best Bridge Services</h1>
+    <p>Four reasons clients choose BBS — and keep choosing us for the next challenge.</p>
+  </div>
+</div>
+
+<!-- Reason 01 -->
+<div class="reason-section">
+  <div class="container">
+    <div class="split">
+      <div class="reveal">
+        <div class="big-number" aria-hidden="true">01</div>
+        <div class="reason-content">
+          <span class="eyebrow" data-i18n="why.1.title">Dual Expertise</span>
+          <h2>We Speak Both Languages. Fluently.</h2>
+          <div class="divider-line" style="margin: 1.25rem 0;"></div>
+          <p class="lead" style="margin-bottom: 1.25rem;">Most consulting firms are either industrial or digital. Few are genuinely both — and even fewer have the plant-floor credibility to prove it.</p>
+          <p style="color: var(--color-slate); font-size: 0.95rem; line-height: 1.75; margin-bottom: 1rem;">When you engage BBS for a predictive maintenance project, the engineer who specifies the failure modes and the developer who builds the model are talking to each other — in the same team, with shared context, without a translation layer in between. The quality of the outcome is fundamentally different.</p>
+          <p style="color: var(--color-slate); font-size: 0.95rem; line-height: 1.75;">This is not a marketing claim — it is the core structural advantage of how BBS is built.</p>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <table class="comparison-table" aria-label="BBS vs. typical consultant comparison">
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Typical Firm</th>
+              <th>BBS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Paper machinery maintenance</td>
+              <td class="cross">–</td>
+              <td class="check">✓</td>
+            </tr>
+            <tr>
+              <td>Industrial data / OPC-UA</td>
+              <td class="cross">–</td>
+              <td class="check">✓</td>
+            </tr>
+            <tr>
+              <td>AI / ML for industrial use</td>
+              <td class="cross">–</td>
+              <td class="check">✓</td>
+            </tr>
+            <tr>
+              <td>Web &amp; software development</td>
+              <td>Partial</td>
+              <td class="check">✓</td>
+            </tr>
+            <tr>
+              <td>Cross-domain integration</td>
+              <td class="cross">Rarely</td>
+              <td class="check">Always</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Reason 02 -->
+<div class="reason-section">
+  <div class="container">
+    <div class="split split--reverse">
+      <div class="split-visual reveal" aria-hidden="true">
+        <svg width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="#1B3A5C" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="big-number" aria-hidden="true">02</div>
+        <div class="reason-content">
+          <span class="eyebrow" data-i18n="why.2.title">Engineering Precision</span>
+          <h2>We Measure, Then We Recommend</h2>
+          <div class="divider-line" style="margin: 1.25rem 0;"></div>
+          <p class="lead" style="margin-bottom: 1.25rem;">A good recommendation is only as good as the evidence behind it. We do not arrive with pre-written slide decks — we arrive with questions.</p>
+          <div class="feature-list" style="margin-top: 1.5rem;">
+            <div class="feature-item">
+              <div class="feature-item-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B3A5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+              <div><h4>Root cause, not symptom</h4><p>We trace every problem to its underlying cause before proposing solutions — even when a surface fix would be faster to sell.</p></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-item-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B3A5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+              <div><h4>Baseline before change</h4><p>We establish measurement baselines before any intervention, so that improvement is demonstrable — not assumed.</p></div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-item-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B3A5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+              <div><h4>Verify, then close</h4><p>We do not declare success and leave. We stay until the improvement is sustained and the measurement data confirms it.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Reason 03 -->
+<div class="reason-section">
+  <div class="container">
+    <div class="split">
+      <div class="reveal">
+        <div class="big-number" aria-hidden="true">03</div>
+        <div class="reason-content">
+          <span class="eyebrow" data-i18n="why.3.title">Practical Solutions</span>
+          <h2>Built for Your World, Not a Case Study</h2>
+          <div class="divider-line" style="margin: 1.25rem 0;"></div>
+          <p class="lead" style="margin-bottom: 1.25rem;">The best solution is the one that actually gets implemented — by your team, within your budget, without disrupting your production schedule.</p>
+          <p style="color: var(--color-slate); font-size: 0.95rem; line-height: 1.75; margin-bottom: 1rem;">We have seen too many consulting projects that produced excellent reports and zero change on the plant floor. That is not success — it is waste. We design engagements to produce real implementation, not deliverables that live in a drawer.</p>
+          <p style="color: var(--color-slate); font-size: 0.95rem; line-height: 1.75;">This means we work within your constraints rather than theorising around them. If your budget is limited, we prioritise ruthlessly. If your team is stretched, we build solutions simple enough for them to own.</p>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div style="background: var(--color-gray-50); border: 1px solid var(--color-gray-200); border-radius: var(--radius-xl); padding: 2.5rem;">
+          <span class="eyebrow" style="margin-bottom: 1.25rem; display:block;">Our Commitment</span>
+          <p style="font-size: 1.05rem; line-height: 1.75; color: var(--color-gray-800); margin-bottom: 1.25rem;">We do not pad engagements, write reports that go unread, or sell solutions before we understand the problem. If a short consultation will solve it, that is what we recommend.</p>
+          <p style="font-size: 0.95rem; line-height: 1.7; color: var(--color-slate);">BBS is built for long-term relationships — the kind where a client calls us first, because they know we will give them a straight answer and then help them act on it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Reason 04 -->
+<div class="reason-section">
+  <div class="container">
+    <div class="split split--reverse">
+      <div class="split-visual reveal" aria-hidden="true">
+        <img src="brand/logo-icon.svg" alt="" aria-hidden="true" style="width:55%; max-width:200px; opacity: 0.15;"/>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="big-number" aria-hidden="true">04</div>
+        <div class="reason-content">
+          <span class="eyebrow" data-i18n="why.4.title">Long-Term Partnership</span>
+          <h2>We Are Invested in Your Outcomes</h2>
+          <div class="divider-line" style="margin: 1.25rem 0;"></div>
+          <p class="lead" style="margin-bottom: 1.25rem;">BBS does not optimise for billable hours. We optimise for the kind of result that earns a second project — and a referral.</p>
+          <p style="color: var(--color-slate); font-size: 0.95rem; line-height: 1.75; margin-bottom: 1rem;">In practice, this means we tell you when you do not need a full engagement — when a short consultation will do, or when your existing team can handle something themselves with the right guidance.</p>
+          <p style="color: var(--color-slate); font-size: 0.95rem; line-height: 1.75;">Many of our best client relationships started with a small scoped project that delivered real value, and grew from there as trust was established. We prefer this model — it is better for both sides.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <h2 data-i18n="cta.title">Ready to Build the Bridge?</h2>
+      <p data-i18n="cta.body">Whether you need a maintenance engineer on the floor or a software team building your next industrial platform, BBS is ready to talk.</p>
+      <div class="cta-actions">
+        <a href="contact.html" class="btn btn--primary btn--lg" data-i18n="cta.primary">Contact Us</a>
+        <a href="index.html#services" class="btn btn--secondary btn--lg" data-i18n="cta.secondary">View All Services</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo"><img src="brand/logo-dark.svg" alt="Best Bridge Services" width="200" height="40"/></div>
+        <p class="footer-tagline" data-i18n="footer.tagline">Bridging heavy industry and modern technology across Italy, Europe, Latin America, and beyond.</p>
+      </div>
+      <div>
+        <h3 class="footer-heading" data-i18n="footer.services">Services</h3>
+        <nav class="footer-links">
+          <a href="services-industrial.html" class="footer-link" data-i18n="footer.link.industrial">Industrial Maintenance</a>
+          <a href="services-it.html" class="footer-link" data-i18n="footer.link.it">IT &amp; Software</a>
+        </nav>
+      </div>
+      <div>
+        <h3 class="footer-heading" data-i18n="footer.company">Company</h3>
+        <nav class="footer-links">
+          <a href="about.html" class="footer-link" data-i18n="footer.link.about">About BBS</a>
+          <a href="why-bbs.html" class="footer-link" data-i18n="footer.link.why">Why BBS</a>
+          <a href="contact.html" class="footer-link" data-i18n="footer.link.contact">Contact Us</a>
+        </nav>
+      </div>
+      <div class="footer-contact">
+        <h3 class="footer-heading" data-i18n="footer.contact_title">Contact</h3>
+        <p><strong>Best Bridge Services S.r.l.</strong></p>
+        <p data-i18n="footer.address">Via [Placeholder] 00, 00000 [City], Italy</p>
+        <p><a href="mailto:info@bestbridgeservices.it" class="footer-link" data-i18n="footer.email">info@bestbridgeservices.it</a></p>
+      </div>
+    </div>
+  </div>
+  <hr class="footer-divider"/>
+  <div class="container">
+    <div class="footer-bottom">
+      <span data-i18n="footer.copy">© 2024 Best Bridge Services S.r.l. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="#" data-i18n="footer.privacy">Privacy Policy</a>
+        <a href="#" data-i18n="footer.legal">Legal Notice</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/i18n.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

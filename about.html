@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="About Best Bridge Services — who we are, our story, and the expertise behind the bridge."/>
+  <title>About — Best Bridge Services</title>
+  <link rel="icon" type="image/svg+xml" href="brand/favicon.svg"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/main.css"/>
+  <style>
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .team-card { background: white; border: 1px solid var(--color-gray-200); border-radius: var(--radius-lg); padding: 2rem; }
+    .team-avatar { width: 64px; height: 64px; border-radius: 50%; background: var(--color-gray-100); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; font-family: var(--font-heading); font-size: 1.5rem; font-weight: 800; color: var(--color-primary); }
+    .team-card h3 { font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--color-primary); margin-bottom: 0.25rem; }
+    .team-card .role { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--color-accent); margin-bottom: 0.75rem; }
+    .team-card p { font-size: 0.875rem; color: var(--color-slate); line-height: 1.65; }
+
+    .values-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .value-card { padding: 1.75rem; border-radius: var(--radius-lg); border-left: 4px solid var(--color-accent); background: var(--color-gray-50); }
+    .value-card h3 { font-family: var(--font-heading); font-size: 1rem; font-weight: 700; color: var(--color-primary); margin-bottom: 0.5rem; }
+    .value-card p { font-size: 0.875rem; color: var(--color-slate); line-height: 1.6; }
+
+    .timeline { position: relative; margin-top: 3rem; }
+    .timeline::before { content: ''; position: absolute; left: 20px; top: 0; bottom: 0; width: 2px; background: var(--color-gray-200); }
+    .timeline-item { padding-left: 56px; position: relative; margin-bottom: 2.5rem; }
+    .timeline-dot { position: absolute; left: 12px; top: 4px; width: 18px; height: 18px; border-radius: 50%; background: var(--color-primary); border: 3px solid white; box-shadow: 0 0 0 2px var(--color-primary); }
+    .timeline-year { font-family: var(--font-heading); font-size: 0.75rem; font-weight: 700; color: var(--color-accent); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.35rem; }
+    .timeline-item h3 { font-family: var(--font-heading); font-size: 1rem; font-weight: 700; color: var(--color-primary); margin-bottom: 0.35rem; }
+    .timeline-item p { font-size: 0.875rem; color: var(--color-slate); line-height: 1.6; }
+  </style>
+</head>
+<body>
+
+<nav id="site-nav" class="site-nav is-light" data-nav-light="true" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo" aria-label="BBS home">
+      <img src="brand/logo-primary.svg" alt="BBS Logo" width="220" height="44"/>
+    </a>
+    <div id="nav-menu" class="nav-menu" role="menubar">
+      <div class="nav-dropdown">
+        <a href="index.html#services" class="nav-link" role="menuitem" data-i18n="nav.services">Services</a>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-label">Our Expertise</div>
+          <a href="services-industrial.html" class="nav-dropdown-link" data-i18n="nav.industrial">Industrial Maintenance</a>
+          <a href="services-it.html" class="nav-dropdown-link" data-i18n="nav.it">IT &amp; Software</a>
+        </div>
+      </div>
+      <a href="about.html" class="nav-link is-active" data-nav-href="about.html" role="menuitem" data-i18n="nav.about">About</a>
+      <a href="why-bbs.html" class="nav-link" data-nav-href="why-bbs.html" role="menuitem" data-i18n="nav.why">Why BBS</a>
+      <a href="contact.html" class="nav-link" data-nav-href="contact.html" role="menuitem" data-i18n="nav.contact">Contact</a>
+      <div class="nav-lang">
+        <button data-lang-btn="en" class="active">EN</button>
+        <span>|</span>
+        <button data-lang-btn="it">IT</button>
+      </div>
+      <a href="contact.html" class="nav-cta" data-i18n="nav.contact_cta">Get in Touch</a>
+    </div>
+    <button id="nav-toggle" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Page Hero -->
+<div class="page-hero">
+  <div class="page-hero-content">
+    <div class="page-hero-eyebrow" data-i18n="about.eyebrow">Who We Are</div>
+    <h1>About Best Bridge Services</h1>
+    <p>We are engineers and technologists united by the belief that industry and innovation are not opposites — they are partners.</p>
+  </div>
+</div>
+
+<!-- Our Story -->
+<section class="section" aria-labelledby="story-heading">
+  <div class="container">
+    <div class="split">
+      <div class="reveal">
+        <span class="eyebrow">Our Story</span>
+        <h2 id="story-heading">Built to Fill a Gap the Industry Ignores</h2>
+        <div class="divider-line" style="margin: 1.25rem 0;"></div>
+        <p class="lead" style="margin-bottom: 1.25rem;">Best Bridge Services was founded on a simple observation: the firms that keep factories running and the firms that build the software that runs them rarely speak the same language.</p>
+        <p style="color: var(--color-slate); margin-bottom: 1rem; font-size: 0.95rem; line-height: 1.75;">We built BBS to be the bridge between those two worlds. Our founding team brings hands-on expertise in paper machinery maintenance across industrial plants in Italy and Europe, combined with deep skills in software engineering, data science, and AI.</p>
+        <p style="color: var(--color-slate); font-size: 0.95rem; line-height: 1.75;">The result is a consulting firm that can walk the production floor in the morning and architect a machine-learning system in the afternoon — and knows how to make them talk to each other.</p>
+      </div>
+      <div class="split-visual reveal reveal-delay-2" aria-hidden="true">
+        <img src="brand/logo-icon.svg" alt="" aria-hidden="true"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Our History -->
+<section class="section section--sm" style="background: var(--color-gray-50);" aria-labelledby="history-heading">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Our History</span>
+      <h2 id="history-heading">A Track Record Built in the Field</h2>
+    </div>
+    <div class="timeline reveal">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">Early Career</div>
+        <h3>Roots in Paper Manufacturing</h3>
+        <p>Our founders begin careers in maintenance engineering, working directly on paper machines across multiple production sites — gaining deep, machine-level knowledge of how things break and how to prevent it.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">Technology Phase</div>
+        <h3>Digital Skills Added</h3>
+        <p>Parallel track: software development, data analysis, and emerging AI/ML applied to real industrial datasets. The disciplines begin to merge in practice.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2020–2022</div>
+        <h3>The Bridge Concept Validated</h3>
+        <p>First cross-disciplinary projects: predictive maintenance models, digital spare-parts systems, and process dashboards built specifically for industrial clients who needed both engineering and software expertise from a single partner.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2023–Present</div>
+        <h3>Best Bridge Services Founded</h3>
+        <p>BBS formalised as a consulting firm to serve manufacturers, plant operators, and technology-driven businesses across Italy and Europe. Two service pillars, one unified approach.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Values -->
+<section class="section" aria-labelledby="values-heading">
+  <div class="container">
+    <div class="section-header section-header--center reveal">
+      <span class="eyebrow">What We Stand For</span>
+      <h2 id="values-heading">Our Values</h2>
+      <p>These are the principles that guide every engagement, every recommendation, and every line of code we write.</p>
+    </div>
+    <div class="values-grid">
+      <div class="value-card reveal">
+        <h3>Honesty First</h3>
+        <p>We tell you what the problem actually is, not what you want to hear. Our reputation depends on outcomes, not on extending engagements.</p>
+      </div>
+      <div class="value-card reveal reveal-delay-1">
+        <h3>Engineering Discipline</h3>
+        <p>We approach every problem the way an engineer does: define the system, identify root causes, measure before and after, verify results.</p>
+      </div>
+      <div class="value-card reveal reveal-delay-2">
+        <h3>Practical Value</h3>
+        <p>A recommendation that cannot be implemented within your constraints is not a good recommendation. We work in the real world.</p>
+      </div>
+      <div class="value-card reveal reveal-delay-3">
+        <h3>Long-Term Thinking</h3>
+        <p>The decisions we make today should not create problems for your operations five years from now. We design for durability.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Team -->
+<section class="section section--sm" style="background: var(--color-gray-50);" aria-labelledby="team-heading">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">The People</span>
+      <h2 id="team-heading">Meet the Team</h2>
+      <p class="lead">A small, senior team. Every project gets experienced attention — not junior staff.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="team-avatar" aria-hidden="true">MB</div>
+        <h3>[Founder Name]</h3>
+        <div class="role">Lead Industrial Engineer</div>
+        <p>Deep expertise in paper machinery maintenance, reliability engineering, and plant operations across Italy and international sites. Specialised in keeping production lines running when the stakes are highest.</p>
+      </div>
+      <div class="team-card reveal reveal-delay-1">
+        <div class="team-avatar" aria-hidden="true">RB</div>
+        <h3>[Founder Name]</h3>
+        <div class="role">Lead Technology &amp; Software</div>
+        <p>Software engineer and data scientist specialising in industrial applications, machine learning, and web platforms. Background in automating industrial workflows and building client-facing tools.</p>
+      </div>
+      <div class="team-card reveal reveal-delay-2">
+        <div class="team-avatar" aria-hidden="true">+</div>
+        <h3>Specialist Network</h3>
+        <div class="role">Extended Expertise</div>
+        <p>For larger engagements, BBS brings in trusted specialists — mechanical engineers, data engineers, UX designers — all vetted and aligned with our standards.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <h2 data-i18n="cta.title">Ready to Build the Bridge?</h2>
+      <p data-i18n="cta.body">Whether you need a maintenance engineer on the floor or a software team building your next industrial platform, BBS is ready to talk.</p>
+      <div class="cta-actions">
+        <a href="contact.html" class="btn btn--primary btn--lg" data-i18n="cta.primary">Contact Us</a>
+        <a href="services-industrial.html" class="btn btn--secondary btn--lg">Explore Services</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo"><img src="brand/logo-dark.svg" alt="Best Bridge Services" width="200" height="40"/></div>
+        <p class="footer-tagline" data-i18n="footer.tagline">Bridging heavy industry and modern technology across Italy, Europe, Latin America, and beyond.</p>
+      </div>
+      <div>
+        <h3 class="footer-heading" data-i18n="footer.services">Services</h3>
+        <nav class="footer-links">
+          <a href="services-industrial.html" class="footer-link" data-i18n="footer.link.industrial">Industrial Maintenance</a>
+          <a href="services-it.html" class="footer-link" data-i18n="footer.link.it">IT &amp; Software</a>
+        </nav>
+      </div>
+      <div>
+        <h3 class="footer-heading" data-i18n="footer.company">Company</h3>
+        <nav class="footer-links">
+          <a href="about.html" class="footer-link" data-i18n="footer.link.about">About BBS</a>
+          <a href="why-bbs.html" class="footer-link" data-i18n="footer.link.why">Why BBS</a>
+          <a href="contact.html" class="footer-link" data-i18n="footer.link.contact">Contact Us</a>
+        </nav>
+      </div>
+      <div class="footer-contact">
+        <h3 class="footer-heading" data-i18n="footer.contact_title">Contact</h3>
+        <p><strong>Best Bridge Services S.r.l.</strong></p>
+        <p data-i18n="footer.address">Via [Placeholder] 00, 00000 [City], Italy</p>
+        <p><a href="mailto:info@bestbridgeservices.it" class="footer-link" data-i18n="footer.email">info@bestbridgeservices.it</a></p>
+      </div>
+    </div>
+  </div>
+  <hr class="footer-divider"/>
+  <div class="container">
+    <div class="footer-bottom">
+      <span data-i18n="footer.copy">© 2024 Best Bridge Services S.r.l. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="#" data-i18n="footer.privacy">Privacy Policy</a>
+        <a href="#" data-i18n="footer.legal">Legal Notice</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/i18n.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

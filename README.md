@@ -1,132 +1,53 @@
-# Best Bridge Services — Website & Brand
+# Business Bridge Services — Website
 
-Corporate marketing website and brand identity for **Best Bridge Services (BBS)**, an Italian consulting firm bridging heavy industrial engineering and modern technology.
+The corporate site for **Business Bridge Services (BBS)**: one long, choreographed flagship page — hero, value proposition, how it works, industries, trust signals, and contact — built with [Astro](https://astro.build), TypeScript, and GSAP ScrollTrigger. Fully bilingual (English / Italian) via Astro's built-in i18n routing.
 
-## Project Structure
+## Stack
+
+- **Astro** (static output) — near-zero shipped JS, native i18n routing
+- **GSAP + ScrollTrigger** — scroll-linked reveals, parallax, and the "how it works" line-draw sequence
+- **@fontsource/inter** + **@fontsource/ibm-plex-mono** — self-hosted brand type
+- Plain CSS custom properties for brand tokens — no CSS framework
+
+## Project structure
 
 ```
-BBS/
-├── brand/
-│   ├── logo-primary.svg        # Horizontal logo (icon + wordmark) — for light backgrounds
-│   ├── logo-dark.svg           # Horizontal logo — for dark/colored backgrounds
-│   ├── logo-icon.svg           # Icon mark only — for square contexts, avatars
-│   ├── logo-monochrome.svg     # Single-color version — for print/embossing
-│   ├── favicon.svg             # Browser favicon (SVG, dark navy bg)
-│   └── brand-guidelines.html  # Full brand guidelines (open in browser)
-│
-├── css/
-│   └── main.css               # All styles — CSS custom properties, components, layout
-│
-├── js/
-│   ├── i18n.js                # Internationalisation — EN/IT locale dictionaries
-│   └── main.js                # Navigation, scroll animations, contact form, counters
-│
-├── index.html                 # Home — hero, services overview, stats, about teaser, CTA
-├── about.html                 # About BBS — story, team, values, timeline
-├── services-industrial.html   # Industrial Maintenance — paper machinery detail
-├── services-it.html           # IT & Software — web, AI/ML, dashboards, automation
-├── why-bbs.html               # Why BBS — 4 reasons in detail, comparison table
-├── contact.html               # Contact — form + business info + FAQ
-│
-└── README.md                  # This file
+brand-package/        Canonical brand source of truth (logo, colour, type spec) — never edit
+public/brand/          Copies of brand-package assets served by the site
+src/
+  layouts/Base.astro   <head>, fonts, meta/OG, favicons
+  components/          One component per section (Hero, ValueProp, HowItWorks, Industries,
+                        TrustSignals, Contact, Footer, Nav, LangToggle)
+  i18n/                en.ts / it.ts copy dictionaries + config.ts locale helpers
+  scripts/reveal.ts    Scroll-reveal + GSAP ScrollTrigger setup (respects prefers-reduced-motion)
+  styles/              tokens.css (brand variables) + global.css (reset/base)
+  pages/
+    index.astro         English — served at /
+    it/index.astro       Italian — served at /it/
+    404.astro
 ```
 
-## Running Locally
+## Development
 
-**Option 1 — Open directly (quickest)**
 ```bash
-open index.html       # macOS
-xdg-open index.html   # Linux
-start index.html      # Windows
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # static output to dist/
+npm run preview   # serve the built output locally
 ```
-> Note: i18n, animations, and all features work with `file://` — no server required.
 
-**Option 2 — Local dev server (recommended for development)**
-```bash
-# Python (built-in)
-python3 -m http.server 8000
+## Editing copy
 
-# Node.js (npx)
-npx serve .
+All English/Italian copy lives in `src/i18n/en.ts` and `src/i18n/it.ts`, typed against the shared `Dictionary` interface in `src/i18n/config.ts`. Edit the strings there — the section components read from the dictionary and never hardcode copy.
 
-# VS Code Live Server extension — right-click index.html → "Open with Live Server"
-```
-Then visit `http://localhost:8000`.
+## Brand assets
+
+`brand-package/` is the single source of truth for the logo, colour palette, and type spec — do not alter its contents. Site-facing copies live in `public/brand/`; if `brand-package/` changes, re-copy the relevant files into `public/brand/`.
+
+## Contact form
+
+The contact form is UI-only (client-side validation + a static success state) — there is no backend wired up. Before launch, connect it to a form backend (e.g. [Formspree](https://formspree.io) or Netlify Forms) in `src/components/Contact.astro`.
 
 ## Deployment
 
-### Netlify (recommended — zero config)
-1. Drag the entire `BBS/` folder to [netlify.com/drop](https://app.netlify.com/drop)
-2. Done — live URL in ~30 seconds
-
-Or via CLI:
-```bash
-npm install -g netlify-cli
-netlify deploy --dir . --prod
-```
-
-### Vercel
-```bash
-npm install -g vercel
-vercel
-```
-
-### GitHub Pages
-1. Push the folder contents to a GitHub repo
-2. Settings → Pages → Source: main branch / root
-3. Live at `https://username.github.io/repo-name/`
-
-### Any static host
-This is pure HTML/CSS/JS — upload the files to any web host (SiteGround, OVH, Aruba, etc.) via FTP. No server-side requirements.
-
-## Customisation Guide
-
-### Fill in placeholders
-Search for `[Placeholder]` or `[Your ...]` in the HTML files and replace with real content:
-- **Address**: `Via [Placeholder] 00, 00000 [City], Italy` — in `index.html`, all pages, `js/i18n.js`
-- **Phone**: `+39 000 000 0000`
-- **Email**: `info@bestbridgeservices.it` (or change to your real address)
-- **Team names**: `[Founder Name]` in `about.html`
-- **Map**: Replace the `[ Map embed ]` placeholder in `contact.html` with a Google Maps iframe
-
-### Contact form backend
-The form currently simulates submission. To make it functional, choose one:
-
-**Formspree (easiest):**
-```html
-<!-- Replace <form id="contact-form" novalidate> with: -->
-<form id="contact-form" action="https://formspree.io/f/YOUR_ID" method="POST">
-```
-
-**Netlify Forms:**
-```html
-<form id="contact-form" netlify netlify-honeypot="bot-field">
-<input type="hidden" name="form-name" value="contact"/>
-```
-
-### Colours
-All brand colours are CSS custom properties in `css/main.css` (`:root` block at the top). Change them once to update the entire site.
-
-### Adding Italian translation strings
-All Italian copy is already in `js/i18n.js` under `locales.it`. Update the strings there. For content not yet covered by a `data-i18n` key, add the key to both `en` and `it` objects and add `data-i18n="your.key"` to the HTML element.
-
-### Adding a new page
-1. Copy any existing page as a template
-2. Update the `<title>`, `<meta name="description">`, and `page-hero` content
-3. Add a link in the nav and footer of all other pages
-4. Optionally add a `data-nav-href="new-page.html"` attribute to the nav link for automatic active state
-
-## Brand Summary
-
-| Element | Value |
-|---|---|
-| Primary colour | `#1B3A5C` (Steel Blue) |
-| Accent colour | `#E8A020` (Amber — the bridge arc) |
-| Secondary | `#4A6275` (Slate) |
-| Dark | `#0D1F2D` (Near-black) |
-| Heading font | Barlow (Google Fonts) — 700, 800 |
-| Body font | Inter (Google Fonts) — 400, 500 |
-| Primary tagline | "Bridging Industry and Innovation" |
-| Logo concept | Suspension bridge — industrial towers + amber arc cable |
-
-See `brand/brand-guidelines.html` for the full visual identity system.
+Deploys to Vercel with zero config (Astro is auto-detected). `vercel.json` sets security headers and long-lived caching for `/brand/` and `/_astro/` assets.

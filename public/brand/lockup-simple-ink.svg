@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 80" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Business Bridge Services</title>
+  <desc id="desc">The Business Bridge Services one-colour corporate logo.</desc>
+  <g fill="#101418" aria-hidden="true">
+    <rect x="4" y="4" width="72" height="72" rx="12"></rect>
+    <path d="M19 57V30.5M61 57V30.5" stroke="#FAF8F4" stroke-width="6" stroke-linecap="square"></path>
+    <path d="M19 57H61" stroke="#FAF8F4" stroke-width="6" stroke-linecap="square"></path>
+    <path d="M19 30.5C29.5 16.5 50.5 16.5 61 30.5" stroke="#FAF8F4" stroke-width="5" stroke-linecap="round"></path>
+  </g>
+  <g fill="#101418" font-family="Inter, Arial, sans-serif">
+    <text x="98" y="35" font-size="27" font-weight="700" letter-spacing="1.8">BBS</text>
+    <text x="98" y="57" font-size="12" font-weight="600" letter-spacing="1.7">BUSINESS BRIDGE SERVICES</text>
+  </g>
+  <rect x="88" y="17" width="2" height="46" rx="1" fill="#101418"></rect>
+</svg>

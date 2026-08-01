@@ -1,0 +1,197 @@
+---
+import { getDictionary, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+const telHref = dict.contact.phone.replace(/[^\d+]/g, "");
+---
+
+<section id="contact" class="section section--paper contact">
+  <div class="container contact-grid">
+    <div class="contact-intro">
+      <p class="eyebrow" data-reveal>{dict.contact.eyebrow}</p>
+      <h2 class="contact-headline" data-reveal>{dict.contact.headline}</h2>
+      <p class="contact-subhead" data-reveal>{dict.contact.subhead}</p>
+
+      <dl class="contact-direct" data-reveal>
+        <div>
+          <dt>{dict.contact.directLabel}</dt>
+          <dd><a href={`mailto:${dict.contact.email}`} class="underline-link">{dict.contact.email}</a></dd>
+        </div>
+        <div>
+          <dt>{dict.contact.phoneLabel}</dt>
+          <dd><a href={`tel:${telHref}`} class="underline-link">{dict.contact.phone}</a></dd>
+        </div>
+        <div>
+          <dt>{dict.contact.locationLabel}</dt>
+          <dd>{dict.contact.location}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- Placeholder form UI — wire `action`/JS to a real backend (e.g. Formspree, Netlify Forms) before launch -->
+    <form class="contact-form" data-contact-form novalidate>
+      <div class="form-row">
+        <label for="cf-name">{dict.contact.form.name}</label>
+        <input id="cf-name" name="name" type="text" required autocomplete="name" />
+      </div>
+      <div class="form-row">
+        <label for="cf-email">{dict.contact.form.email}</label>
+        <input id="cf-email" name="email" type="email" required autocomplete="email" />
+      </div>
+      <div class="form-row">
+        <label for="cf-company">{dict.contact.form.company}</label>
+        <input id="cf-company" name="company" type="text" autocomplete="organization" />
+      </div>
+      <div class="form-row">
+        <label for="cf-message">{dict.contact.form.message}</label>
+        <textarea
+          id="cf-message"
+          name="message"
+          rows="4"
+          required
+          placeholder={dict.contact.form.messagePlaceholder}></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary contact-submit">
+        <span data-submit-idle>{dict.contact.form.submit}</span>
+        <span data-submit-busy hidden>{dict.contact.form.submitting}</span>
+      </button>
+      <p class="contact-success" data-contact-success role="status" aria-live="polite">
+        {dict.contact.form.success}
+      </p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-16);
+  }
+
+  .contact-headline {
+    margin-top: var(--sp-2);
+    font-size: var(--fs-1);
+    max-width: 16ch;
+  }
+
+  .contact-subhead {
+    margin-top: var(--sp-3);
+    font-size: var(--fs-body-lg);
+    color: var(--paper-text-secondary);
+    max-width: 36ch;
+  }
+
+  .contact-direct {
+    margin-top: var(--sp-10);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+  }
+
+  .contact-direct dt {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--paper-text-secondary);
+  }
+
+  .contact-direct dd {
+    margin-top: 0.2em;
+    font-size: var(--fs-3);
+    font-weight: 500;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+  }
+
+  .form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-row label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--paper-text-secondary);
+  }
+
+  .form-row input,
+  .form-row textarea {
+    font: inherit;
+    font-size: 1rem;
+    color: var(--paper-text-primary);
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--paper-rule);
+    padding-block: 0.6em;
+    transition: border-color var(--dur-fast) var(--ease-out);
+    resize: vertical;
+  }
+
+  .form-row input:focus-visible,
+  .form-row textarea:focus-visible {
+    outline: none;
+    border-color: var(--amber);
+  }
+
+  .contact-submit {
+    margin-top: var(--sp-2);
+    align-self: flex-start;
+  }
+
+  .contact-form[data-state="sent"] .form-row,
+  .contact-form[data-state="sent"] .contact-submit {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .contact-success {
+    display: none;
+    font-size: 0.9rem;
+    color: var(--amber-deep);
+  }
+
+  .contact-form[data-state="sent"] .contact-success {
+    display: block;
+  }
+
+  @media (max-width: 860px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: var(--sp-12);
+    }
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-contact-form]");
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    const idle = form.querySelector<HTMLElement>("[data-submit-idle]");
+    const busy = form.querySelector<HTMLElement>("[data-submit-busy]");
+    idle?.setAttribute("hidden", "");
+    busy?.removeAttribute("hidden");
+
+    window.setTimeout(() => {
+      form.setAttribute("data-state", "sent");
+    }, 500);
+  });
+</script>

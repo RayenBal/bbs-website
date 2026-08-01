@@ -1,0 +1,123 @@
+---
+import LangToggle from "./LangToggle.astro";
+import { getDictionary, localePath, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+const year = new Date().getFullYear();
+---
+
+<footer class="section section--ink footer">
+  <div class="container">
+    <div class="footer-top">
+      <a href={localePath(locale)} class="footer-logo" aria-label="Business Bridge Services — home">
+        <img src="/brand/mark-reversed.svg" alt="" width="40" height="40" loading="lazy" />
+      </a>
+      <p class="footer-tagline">{dict.footer.tagline}</p>
+    </div>
+
+    <hr class="rule footer-rule" />
+
+    <nav class="footer-links" aria-label="Footer navigation">
+      <ul>
+        {
+          dict.nav.links.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <hr class="rule footer-rule" />
+
+    <div class="footer-bottom">
+      <p class="footer-legal">&copy; {year} {dict.footer.legal}</p>
+      <div class="footer-actions">
+        <LangToggle locale={locale} label={dict.nav.langLabel} />
+        <a href="#hero" class="underline-link footer-top-link">{dict.footer.backToTop}</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-block: var(--sp-12) var(--sp-8);
+  }
+
+  .footer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    flex-wrap: wrap;
+  }
+
+  .footer-tagline {
+    font-size: var(--fs-3);
+    font-weight: 500;
+    color: var(--ink-text-secondary);
+  }
+
+  .footer-rule {
+    margin-block: var(--sp-6);
+  }
+
+  .footer-links ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-6);
+  }
+
+  .footer-links a {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-text-secondary);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .footer-links a:hover {
+    color: var(--ink-text-primary);
+  }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    flex-wrap: wrap;
+  }
+
+  .footer-legal {
+    font-size: 0.8125rem;
+    color: var(--ink-text-secondary);
+  }
+
+  .footer-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+  }
+
+  .footer-top-link {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--ink-text-secondary);
+  }
+
+  @media (max-width: 640px) {
+    .footer-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

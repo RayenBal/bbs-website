@@ -1,0 +1,101 @@
+---
+import { getDictionary, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+---
+
+<section id="trust" class="section section--ink trust">
+  <div class="container">
+    <div class="trust-top">
+      <div>
+        <p class="eyebrow" data-reveal>{dict.trust.eyebrow}</p>
+        <h2 class="trust-headline" data-reveal>{dict.trust.headline}</h2>
+      </div>
+      <p class="trust-intro" data-reveal>{dict.trust.intro}</p>
+    </div>
+
+    <hr class="rule trust-rule" />
+
+    <div class="trust-stats">
+      {
+        dict.trust.stats.map((stat, i) => (
+          <div class="trust-stat" data-reveal style={`transition-delay:${i * 0.08}s`}>
+            <span class="mono-stat trust-stat-value" data-count>
+              {stat.value}
+            </span>
+            <span class="trust-stat-label">{stat.label}</span>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .trust-top {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: var(--sp-8);
+    align-items: end;
+  }
+
+  .trust-headline {
+    margin-top: var(--sp-2);
+    font-size: var(--fs-1);
+  }
+
+  .trust-intro {
+    font-size: var(--fs-body-lg);
+    color: var(--ink-text-secondary);
+    max-width: 38ch;
+  }
+
+  .trust-rule {
+    margin-top: var(--sp-12);
+  }
+
+  .trust-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--sp-6);
+    margin-top: var(--sp-10);
+  }
+
+  .trust-stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+  }
+
+  .trust-stat-value {
+    font-size: var(--fs-mono-lg);
+    font-weight: 500;
+    color: var(--ink-text-primary);
+  }
+
+  .trust-stat-label {
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-text-secondary);
+  }
+
+  @media (max-width: 860px) {
+    .trust-top {
+      grid-template-columns: 1fr;
+      align-items: start;
+      gap: var(--sp-4);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .trust-stats {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--sp-6) var(--sp-4);
+    }
+  }
+</style>

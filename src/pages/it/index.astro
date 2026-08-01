@@ -1,0 +1,26 @@
+---
+import Base from "../../layouts/Base.astro";
+import Nav from "../../components/Nav.astro";
+import Hero from "../../components/Hero.astro";
+import ValueProp from "../../components/ValueProp.astro";
+import HowItWorks from "../../components/HowItWorks.astro";
+import Industries from "../../components/Industries.astro";
+import TrustSignals from "../../components/TrustSignals.astro";
+import Contact from "../../components/Contact.astro";
+import Footer from "../../components/Footer.astro";
+
+const locale = "it" as const;
+---
+
+<Base locale={locale}>
+  <Nav locale={locale} />
+  <main id="main">
+    <Hero locale={locale} />
+    <ValueProp locale={locale} />
+    <HowItWorks locale={locale} />
+    <Industries locale={locale} />
+    <TrustSignals locale={locale} />
+    <Contact locale={locale} />
+  </main>
+  <Footer locale={locale} />
+</Base>

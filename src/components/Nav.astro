@@ -1,0 +1,187 @@
+---
+import LangToggle from "./LangToggle.astro";
+import { getDictionary, localePath, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+---
+
+<header class="nav" id="site-nav">
+  <div class="nav-inner container">
+    <a href={localePath(locale)} class="nav-logo" aria-label="Business Bridge Services — home">
+      <img src="/brand/mark-reversed.svg" alt="" width="34" height="34" loading="eager" />
+    </a>
+
+    <nav class="nav-links" aria-label="Section navigation">
+      <ul>
+        {
+          dict.nav.links.map((link) => (
+            <li>
+              <a href={link.href} data-nav-link data-nav-target={link.href.slice(1)}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <LangToggle locale={locale} label={dict.nav.langLabel} />
+      <a href="#contact" class="btn btn-ghost nav-cta">{dict.nav.getStarted}</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding-block: var(--sp-2);
+    border-bottom: 1px solid transparent;
+    background: transparent;
+    transition: background-color var(--dur-med) var(--ease-out), border-color var(--dur-med) var(--ease-out);
+  }
+
+  .nav.is-scrolled {
+    background: rgba(16, 20, 24, 0.86);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom-color: var(--ink-rule);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4);
+  }
+
+  .nav-logo {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .nav-logo img {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  .nav-logo:hover img {
+    transform: scale(1.06);
+  }
+
+  .nav-links ul {
+    display: flex;
+    gap: var(--sp-4);
+  }
+
+  .nav-links a {
+    position: relative;
+    display: inline-block;
+    padding-block: 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-text-secondary);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--gradient-bridge);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  .nav-links a:hover,
+  .nav-links a.is-active {
+    color: var(--ink-text-primary);
+  }
+
+  .nav-links a:hover::after,
+  .nav-links a.is-active::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    flex-shrink: 0;
+  }
+
+  .nav-cta {
+    padding: 0.55em 1.1em;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 860px) {
+    .nav-links {
+      display: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .nav-cta {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const nav = document.getElementById("site-nav");
+  const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]"));
+
+  const onScroll = () => {
+    if (!nav) return;
+    if (window.scrollY > window.innerHeight * 0.7) {
+      nav.classList.add("is-scrolled");
+    } else {
+      nav.classList.remove("is-scrolled");
+    }
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  const sections = navLinks
+    .map((link) => document.getElementById(link.dataset.navTarget ?? ""))
+    .filter((el): el is HTMLElement => Boolean(el));
+
+  if ("IntersectionObserver" in window && sections.length) {
+    const setActive = (id: string) => {
+      navLinks.forEach((link) => {
+        link.classList.toggle("is-active", link.dataset.navTarget === id);
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActive(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+  }
+</script>

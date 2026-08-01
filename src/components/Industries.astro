@@ -1,0 +1,95 @@
+---
+import { getDictionary, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+---
+
+<section id="industries" class="section section--paper industries">
+  <div class="container">
+    <p class="eyebrow" data-reveal>{dict.industries.eyebrow}</p>
+    <h2 class="industries-headline" data-reveal>{dict.industries.headline}</h2>
+    <p class="industries-intro" data-reveal>{dict.industries.intro}</p>
+
+    <div class="industries-cloud" data-reveal>
+      <p class="industries-primary">{dict.industries.primary}</p>
+      <ul class="industries-list">
+        {dict.industries.secondary.map((item) => <li>{item}</li>)}
+      </ul>
+      <p class="industries-closing">{dict.industries.closing}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .industries-headline {
+    margin-top: var(--sp-2);
+    font-size: var(--fs-1);
+    max-width: 20ch;
+  }
+
+  .industries-intro {
+    margin-top: var(--sp-3);
+    font-size: var(--fs-body-lg);
+    color: var(--paper-text-secondary);
+    max-width: 42ch;
+  }
+
+  .industries-cloud {
+    margin-top: var(--sp-16);
+    padding-top: var(--sp-8);
+    border-top: 1px solid var(--paper-rule);
+  }
+
+  .industries-primary {
+    font-size: var(--fs-2);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .industries-list {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: var(--sp-3);
+    margin-top: var(--sp-4);
+  }
+
+  .industries-list li {
+    font-size: var(--fs-body-lg);
+    color: var(--paper-text-secondary);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .industries-list li:hover {
+    color: var(--paper-text-primary);
+  }
+
+  .industries-list li:not(:last-child)::after {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--mist);
+    margin-inline: var(--sp-3);
+    vertical-align: middle;
+  }
+
+  .industries-closing {
+    margin-top: var(--sp-6);
+    font-size: var(--fs-3);
+    font-weight: 500;
+    color: var(--paper-text-secondary);
+    font-style: italic;
+  }
+
+  @media (max-width: 640px) {
+    .industries-list li:not(:last-child)::after {
+      margin-inline: var(--sp-2);
+    }
+  }
+</style>

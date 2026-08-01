@@ -1,0 +1,63 @@
+---
+import { localePath, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+  label: string;
+}
+
+const { locale, label } = Astro.props;
+const otherLocale: Locale = locale === "en" ? "it" : "en";
+const href = localePath(otherLocale);
+---
+
+<a href={href} class="lang-toggle" hreflang={otherLocale} rel="alternate">
+  <span aria-hidden="true">{locale === "en" ? "EN" : "IT"}</span>
+  <span class="lang-toggle-sep" aria-hidden="true">/</span>
+  <span class="lang-toggle-target">{label}</span>
+</a>
+
+<style>
+  .lang-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    padding: 0.4em 0.6em;
+    border: 1px solid var(--ink-rule);
+    border-radius: 2px;
+    transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  }
+
+  :global(.section--paper) .lang-toggle {
+    border-color: var(--paper-rule);
+  }
+
+  .lang-toggle span:first-child {
+    color: var(--ink-text-primary);
+  }
+
+  :global(.section--paper) .lang-toggle span:first-child {
+    color: var(--paper-text-primary);
+  }
+
+  .lang-toggle-sep,
+  .lang-toggle-target {
+    color: var(--ink-text-secondary);
+  }
+
+  :global(.section--paper) .lang-toggle-sep,
+  :global(.section--paper) .lang-toggle-target {
+    color: var(--paper-text-secondary);
+  }
+
+  .lang-toggle:hover {
+    border-color: var(--amber);
+  }
+
+  .lang-toggle:hover .lang-toggle-target {
+    color: var(--amber);
+  }
+</style>

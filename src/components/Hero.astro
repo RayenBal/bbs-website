@@ -1,0 +1,266 @@
+---
+import { getDictionary, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+---
+
+<section id="hero" class="hero section section--ink">
+  <div class="hero-inner container">
+    <div class="hero-mark" aria-hidden="true">
+      <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect class="hm-tile" x="4" y="4" width="72" height="72" rx="11" fill="#FAF8F4"></rect>
+        <path
+          class="hm-towers"
+          d="M20 61V29.5M60 61V29.5"
+          stroke="#101418"
+          stroke-width="5"
+          stroke-linecap="square"
+          pathLength="1"></path>
+        <path
+          class="hm-arc"
+          d="M20 29.5C30.5 12.7 49.5 12.7 60 29.5"
+          stroke="#101418"
+          stroke-width="4.2"
+          stroke-linecap="round"
+          pathLength="1"></path>
+        <path
+          class="hm-cables"
+          d="M31 20.6V61M40 17.7V61M49 20.6V61"
+          stroke="#101418"
+          stroke-width="1.2"
+          stroke-linecap="round"
+          pathLength="1"></path>
+        <rect class="hm-deck" x="15" y="58" width="50" height="8" rx="1.5" fill="#101418"></rect>
+        <text
+          class="hm-text"
+          x="40"
+          y="64.3"
+          fill="#FAF8F4"
+          font-family="Inter, Arial, sans-serif"
+          font-size="7"
+          font-weight="700"
+          letter-spacing=".9"
+          text-anchor="middle">BBS</text>
+      </svg>
+    </div>
+
+    <p class="eyebrow hero-anim hero-anim-1">{dict.hero.eyebrow}</p>
+
+    <h1 class="hero-headline hero-anim hero-anim-2">
+      {dict.hero.headlineLead}<span class="accent">{dict.hero.headlineAccent}</span>{dict.hero.headlineTail}
+    </h1>
+
+    <p class="hero-subhead hero-anim hero-anim-3">{dict.hero.subhead}</p>
+
+    <a href="#value" class="hero-explore underline-link hero-anim hero-anim-4">{dict.hero.exploreLink}</a>
+  </div>
+
+  <div class="hero-scrollcue hero-anim hero-anim-5" aria-hidden="true">
+    <span>{dict.hero.scrollCue}</span>
+    <span class="hero-scrollcue-track"><span class="hero-scrollcue-fill"></span></span>
+  </div>
+</section>
+
+<style>
+  .hero {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding-block: var(--sp-12) var(--sp-4);
+    overflow: hidden;
+  }
+
+  /* hero-inner takes the remaining space and centers its own content within it,
+     so the scroll cue below is always a normal flow sibling — it can never
+     overlap the headline/subhead, no matter how many lines they wrap to. */
+  .hero-inner {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: var(--sp-3);
+    max-width: var(--content-max);
+    margin-inline: auto;
+  }
+
+  .hero-mark {
+    width: clamp(3.75rem, 3.4rem + 1.6vw, 5rem);
+    margin-bottom: var(--sp-1);
+  }
+
+  .hero-mark svg {
+    width: 100%;
+    height: auto;
+  }
+
+  /* mark entrance — final, visible state by default so no-JS / reduced-motion users see it immediately */
+  .hm-towers,
+  .hm-arc,
+  .hm-cables {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hm-tile {
+      opacity: 0;
+      transform-origin: center;
+      transform: scale(0.85);
+      animation: hm-tile-in 0.5s var(--ease-out) 0.1s forwards;
+    }
+
+    .hm-towers,
+    .hm-arc,
+    .hm-cables {
+      stroke-dashoffset: 1;
+      animation: hm-draw 0.7s var(--ease-out) forwards;
+    }
+
+    .hm-towers {
+      animation-delay: 0.35s;
+    }
+    .hm-arc {
+      animation-delay: 0.55s;
+    }
+    .hm-cables {
+      animation-delay: 0.7s;
+    }
+
+    .hm-deck,
+    .hm-text {
+      opacity: 0;
+      animation: hm-fade-in 0.4s var(--ease-out) 1.05s forwards;
+    }
+
+    .hero-anim {
+      opacity: 0;
+      transform: translateY(22px);
+      animation: hero-rise 0.9s var(--ease-out) forwards;
+    }
+
+    .hero-anim-1 {
+      animation-delay: 0.75s;
+    }
+    .hero-anim-2 {
+      animation-delay: 0.9s;
+    }
+    .hero-anim-3 {
+      animation-delay: 1.05s;
+    }
+    .hero-anim-4 {
+      animation-delay: 1.2s;
+    }
+    .hero-anim-5 {
+      animation-delay: 1.4s;
+    }
+  }
+
+  @keyframes hm-tile-in {
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes hm-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes hm-fade-in {
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes hero-rise {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hero-headline {
+    font-size: var(--fs-hero);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    max-width: 26ch;
+  }
+
+  .hero-subhead {
+    font-size: var(--fs-body-lg);
+    color: var(--ink-text-secondary);
+    max-width: 34ch;
+  }
+
+  .hero-explore {
+    margin-top: var(--sp-2);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .hero-scrollcue {
+    flex-shrink: 0;
+    align-self: center;
+    margin-top: var(--sp-4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-1);
+  }
+
+  .hero-scrollcue span:first-child {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-text-secondary);
+  }
+
+  .hero-scrollcue-track {
+    width: 1px;
+    height: 3.5rem;
+    background: var(--ink-rule);
+    overflow: hidden;
+  }
+
+  .hero-scrollcue-fill {
+    display: block;
+    width: 100%;
+    height: 40%;
+    background: var(--gradient-bridge);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-scrollcue-fill {
+      animation: scrollcue 1.8s var(--ease-in-out) infinite;
+    }
+  }
+
+  @keyframes scrollcue {
+    0% {
+      transform: translateY(-100%);
+    }
+    60%,
+    100% {
+      transform: translateY(250%);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero-scrollcue {
+      margin-top: var(--sp-4);
+    }
+  }
+</style>

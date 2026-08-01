@@ -1,0 +1,101 @@
+---
+import { getDictionary, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+---
+
+<section id="value" class="section section--paper value">
+  <div class="container">
+    <p class="eyebrow" data-reveal>{dict.valueProp.eyebrow}</p>
+    <h2 class="value-headline" data-reveal>{dict.valueProp.headline}</h2>
+
+    <blockquote class="value-statement" data-reveal>
+      <span class="value-statement-bar" aria-hidden="true"></span>
+      <p>{dict.valueProp.statement}</p>
+    </blockquote>
+
+    <hr class="rule value-rule" />
+
+    <div class="value-grid">
+      {
+        dict.valueProp.points.map((point, i) => (
+          <div class="value-point" data-reveal style={`transition-delay:${i * 0.12}s`}>
+            <span class="mono-stat value-point-n">{point.n}</span>
+            <h3>{point.title}</h3>
+            <p>{point.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .value-headline {
+    margin-top: var(--sp-2);
+    font-size: var(--fs-1);
+    max-width: 20ch;
+  }
+
+  .value-statement {
+    display: flex;
+    gap: var(--sp-4);
+    margin-top: var(--sp-8);
+    max-width: 46rem;
+  }
+
+  .value-statement-bar {
+    flex-shrink: 0;
+    width: 2px;
+    background: var(--gradient-bridge);
+  }
+
+  .value-statement p {
+    font-size: var(--fs-3);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: var(--paper-text-primary);
+  }
+
+  .value-rule {
+    margin-top: var(--sp-12);
+  }
+
+  .value-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--sp-8);
+    margin-top: var(--sp-8);
+  }
+
+  .value-point-n {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--amber-deep);
+  }
+
+  .value-point h3 {
+    margin-top: var(--sp-2);
+    font-size: var(--fs-3);
+    font-weight: 700;
+  }
+
+  .value-point p {
+    margin-top: var(--sp-1);
+    color: var(--paper-text-secondary);
+    line-height: 1.55;
+  }
+
+  @media (max-width: 860px) {
+    .value-grid {
+      grid-template-columns: 1fr;
+      gap: var(--sp-6);
+    }
+  }
+</style>
